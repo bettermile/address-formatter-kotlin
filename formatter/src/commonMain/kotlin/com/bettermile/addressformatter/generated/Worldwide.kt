@@ -869,6 +869,15 @@ internal object Worldwide {
   )
   @AddressTemplateDefinition(
     """
+    {{#first}} {{{city}}} || {{{town}}} || {{{village}}} || {{{hamlet}}} {{/first}}
+    {{{region}}}
+    {{{island}}}
+    {{{country}}}
+    """,
+    propertyName = "KN_fallback_template",
+  )
+  @AddressTemplateDefinition(
+    """
     {{{country}}}
     {{{state}}} {{#first}} {{{city}}} || {{{town}}} || {{{village}}} || {{{hamlet}}} {{/first}} {{#first}} {{{suburb}}} || {{{city_district}}} || {{{neighbourhood}}} {{/first}} {{{road}}} {{{house_number}}}
     {{{attention}}}
@@ -2390,6 +2399,7 @@ internal object Worldwide {
         "KN" to lazy {
           CountryFormat(
             addressTemplate = AddressTemplates.KN_address_template,
+            fallbackTemplate = AddressTemplates.KN_fallback_template,
           )
         },
         "KP" to lazy {
