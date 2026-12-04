@@ -631,7 +631,7 @@ internal val countyCodes: Map<String, Map<String, Name>> = mapOf(
         "LRA" to Name(default = "Leiria"),
         "LRS" to Name(default = "Loures"),
         "LSA" to Name(default = "Lousã"),
-        "LSB" to Name(default = "Lisboa"),
+        "LSB" to Name(default = "Lisboa", alternativesByLanguage = mapOf("en" to "Lisbon")),
         "LSD" to Name(default = "Lousada"),
         "MAC" to Name(default = "Mação"),
         "MAD" to Name(default = "Madalena"),
