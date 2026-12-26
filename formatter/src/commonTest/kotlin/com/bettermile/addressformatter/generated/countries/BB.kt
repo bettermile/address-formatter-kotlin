@@ -32,7 +32,22 @@ public class BB {
     val expected = """
         |General Post Office
         |Cheapside Road
-        |Bridgetown
+        |Bridgetown BB11093
+        |Barbados
+        |""".trimMargin()
+    val actual = addressFormatter.format(components = components)
+    assertEquals(expected, actual)
+  }
+
+  @Test
+  public fun postcode_after_the_locality() {
+    // description: postcode after the locality
+    val components = mapOf("road" to "4th Ave., Cherry Lane", "village" to "Farm Road",
+        "county" to "Saint Peter", "postcode" to "BB26028", "country" to "Barbados",
+        "country_code" to "bb")
+    val expected = """
+        |4th Ave., Cherry Lane
+        |Farm Road BB26028
         |Barbados
         |""".trimMargin()
     val actual = addressFormatter.format(components = components)

@@ -34,8 +34,24 @@ public class DO {
         |Banco de Reservas
         |Avenida Jiménez Moya
         |Ensanche Evoristo Morales
-        |Santo Domingo, DN
-        |10102
+        |10102 Santo Domingo, DN
+        |Dominican Republic
+        |""".trimMargin()
+    val actual = addressFormatter.format(components = components)
+    assertEquals(expected, actual)
+  }
+
+  @Test
+  public fun postcode_before_the_city() {
+    // description: postcode before the city
+    val components = mapOf("house_number" to "33", "road" to "C/45", "suburb" to "Los Minas",
+        "city" to "Santo Domingo", "postcode" to "11903", "country" to "Dominican Republic",
+        "country_code" to "do", "attention" to "Dominica L. Hernandez")
+    val expected = """
+        |Dominica L. Hernandez
+        |C/45 33
+        |Los Minas
+        |11903 Santo Domingo
         |Dominican Republic
         |""".trimMargin()
     val actual = addressFormatter.format(components = components)

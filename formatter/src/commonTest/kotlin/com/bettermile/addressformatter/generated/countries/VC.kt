@@ -38,4 +38,20 @@ public class VC {
     val actual = addressFormatter.format(components = components)
     assertEquals(expected, actual)
   }
+
+  @Test
+  public fun postcode_below_the_city() {
+    // description: postcode below the city
+    val components = mapOf("road" to "Halifax Street", "city" to "Kingstown",
+        "postcode" to "VC0120", "country" to "Saint Vincent and the Grenadines",
+        "country_code" to "vc")
+    val expected = """
+        |Halifax Street
+        |Kingstown
+        |VC0120
+        |Saint Vincent and the Grenadines
+        |""".trimMargin()
+    val actual = addressFormatter.format(components = components)
+    assertEquals(expected, actual)
+  }
 }
