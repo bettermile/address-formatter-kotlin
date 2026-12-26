@@ -371,6 +371,16 @@ internal object Worldwide {
     {{{attention}}}
     {{{house}}}
     {{{house_number}}} {{{road}}}
+    {{#first}} {{{city}}} || {{{town}}} || {{{village}}} || {{{hamlet}}} || {{{municipality}}} || {{{county}}} || {{{state_district}}} || {{{state}}} {{/first}} {{{postcode}}}
+    {{{country}}}
+    """,
+    propertyName = "BB_address_template",
+  )
+  @AddressTemplateDefinition(
+    """
+    {{{attention}}}
+    {{{house}}}
+    {{{house_number}}} {{{road}}}
     {{#first}} {{{suburb}}} || {{{city_district}}} || {{{state_district}}} {{/first}}
     {{#first}} {{{city}}} || {{{town}}} || {{{village}}} || {{{hamlet}}} {{/first}} - {{{postcode}}}
     {{{country}}}
@@ -387,6 +397,17 @@ internal object Worldwide {
     {{{country}}}
     """,
     propertyName = "BE_address_template",
+  )
+  @AddressTemplateDefinition(
+    """
+    {{{attention}}}
+    {{{house}}}
+    {{{road}}} {{{house_number}}}
+    {{#first}} {{{suburb}}} || {{{city_district}}} || {{{neighbourhood}}} {{/first}}
+    {{{postcode}}} {{#first}} {{{city}}} || {{{town}}} || {{{village}}} || {{{hamlet}}} {{/first}}
+    {{{country}}}
+    """,
+    propertyName = "BG_address_template",
   )
   @AddressTemplateDefinition(
     """
@@ -614,8 +635,7 @@ internal object Worldwide {
     {{{house}}}
     {{{road}}} {{{house_number}}}
     {{#first}} {{{suburb}}} || {{{city_district}}} || {{{neighbourhood}}} {{/first}}
-    {{#first}} {{{city}}} || {{{town}}} || {{{village}}} || {{{hamlet}}} {{/first}}, {{{state}}}
-    {{{postcode}}}
+    {{{postcode}}} {{#first}} {{{city}}} || {{{town}}} || {{{village}}} || {{{hamlet}}} {{/first}}, {{{state}}}
     {{{country}}}
     """,
     propertyName = "DO_address_template",
@@ -653,6 +673,17 @@ internal object Worldwide {
     {{{country}}}
     """,
     propertyName = "GA_address_template",
+  )
+  @AddressTemplateDefinition(
+    """
+    {{{attention}}}
+    {{{house}}}
+    {{{house_number}}} {{{road}}}
+    {{#first}} {{{city}}} || {{{town}}} || {{{village}}} || {{{hamlet}}} || {{{municipality}}} || {{{county}}} || {{{state_district}}} || {{{state}}} {{/first}}
+    {{{postcode}}}
+    {{{country}}}
+    """,
+    propertyName = "GI_address_template",
   )
   @AddressTemplateDefinition(
     """
@@ -787,6 +818,16 @@ internal object Worldwide {
     {{{postcode}}}
     """,
     propertyName = "IR_fa_address_template",
+  )
+  @AddressTemplateDefinition(
+    """
+    {{{attention}}}
+    {{{house}}}
+    {{#first}} {{{road}}} || {{{place}}} || {{{hamlet}}} {{/first}} {{{house_number}}}
+    {{#first}} {{{postal_city}}} || {{{town}}} || {{{city}}} || {{{village}}} || {{{municipality}}} || {{{hamlet}}} || {{{county}}} || {{{state}}} {{/first}} {{{postcode}}}
+    {{{country}}}
+    """,
+    propertyName = "JO_address_template",
   )
   @AddressTemplateDefinition(
     """
@@ -1093,6 +1134,18 @@ internal object Worldwide {
     {{{attention}}}
     {{{house}}}
     {{{road}}} {{{house_number}}}
+    {{#first}} {{{suburb}}} || {{{city_district}}} || {{{neighbourhood}}} {{/first}}
+    {{{postcode}}}
+    {{#first}} {{{city}}} || {{{town}}} || {{{village}}} || {{{hamlet}}} || {{{state}}} {{/first}}
+    {{{country}}}
+    """,
+    propertyName = "NI_address_template",
+  )
+  @AddressTemplateDefinition(
+    """
+    {{{attention}}}
+    {{{house}}}
+    {{{road}}} {{{house_number}}}
     {{#first}} {{{suburb}}} || {{{neighbourhood}}} || {{{city}}} {{/first}}
     {{#first}} {{{municipality}}} || {{{county}}} || {{{state_district}}} || {{{state}}} {{/first}} {{{postcode}}}
     {{{country}}}
@@ -1139,7 +1192,7 @@ internal object Worldwide {
     {{{attention}}}
     {{{house}}}
     {{{house_number}}} {{{road}}}, {{#first}}{{{suburb}}} || {{{city_district}}} || {{{neighbourhood}}}{{/first}}, {{#first}} {{{city}}} || {{{town}}} || {{{village}}} || {{{hamlet}}} || {{{suburb}}} || {{{state_district}}} {{/first}}
-    {{{postcode}}} {{#first}} {{{municipality}}} || {{{region}}} || {{{state}}} {{/first}}
+    {{{postcode}}} {{#first}} {{{municipality}}} || {{{state}}} || {{{region}}} {{/first}}
     {{{country}}}
     """,
     propertyName = "PH_address_template",
@@ -1354,12 +1407,22 @@ internal object Worldwide {
     {{{attention}}}
     {{{house}}}
     {{{road}}} {{{house_number}}}
-    {{#first}} {{{city}}} || {{{town}}} || {{{village}}} || {{{hamlet}}} {{/first}}
+    {{{postcode}}} {{#first}} {{{city}}} || {{{town}}} || {{{village}}} || {{{hamlet}}} {{/first}}
     {{#first}} {{{state}}} || {{{state_district}}} {{/first}}
     {{{country}}}
-    {{{postcode}}}
     """,
     propertyName = "UZ_address_template",
+  )
+  @AddressTemplateDefinition(
+    """
+    {{{attention}}}
+    {{{house}}}
+    {{{road}}} {{{house_number}}}
+    {{#first}} {{{city}}} || {{{town}}} || {{{village}}} || {{{hamlet}}} || {{{municipality}}} || {{{county}}} || {{{state_district}}} || {{{state}}} {{/first}}
+    {{{postcode}}}
+    {{{country}}}
+    """,
+    propertyName = "VC_address_template",
   )
   @AddressTemplateDefinition(
     """
@@ -1525,7 +1588,7 @@ internal object Worldwide {
         },
         "BB" to lazy {
           CountryFormat(
-            addressTemplate = generic16,
+            addressTemplate = AddressTemplates.BB_address_template,
           )
         },
         "BD" to lazy {
@@ -1545,7 +1608,7 @@ internal object Worldwide {
         },
         "BG" to lazy {
           CountryFormat(
-            addressTemplate = generic19,
+            addressTemplate = AddressTemplates.BG_address_template,
           )
         },
         "BH" to lazy {
@@ -2046,7 +2109,7 @@ internal object Worldwide {
         },
         "GI" to lazy {
           CountryFormat(
-            addressTemplate = generic16,
+            addressTemplate = AddressTemplates.GI_address_template,
           )
         },
         "GL" to lazy {
@@ -2332,7 +2395,7 @@ internal object Worldwide {
         },
         "JO" to lazy {
           CountryFormat(
-            addressTemplate = generic1,
+            addressTemplate = AddressTemplates.JO_address_template,
           )
         },
         "JP" to lazy {
@@ -2673,7 +2736,7 @@ internal object Worldwide {
         },
         "NI" to lazy {
           CountryFormat(
-            addressTemplate = generic21,
+            addressTemplate = AddressTemplates.NI_address_template,
           )
         },
         "NL" to lazy {
@@ -3179,7 +3242,7 @@ internal object Worldwide {
         },
         "VC" to lazy {
           CountryFormat(
-            addressTemplate = generic17,
+            addressTemplate = AddressTemplates.VC_address_template,
           )
         },
         "VE" to lazy {
