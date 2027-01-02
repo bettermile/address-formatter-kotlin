@@ -32,10 +32,24 @@ public class UZ {
     val expected = """
         |BLUES Cafe
         |Amir Temur street 66
-        |Samarkand
+        |140100 Samarkand
         |Samarkand Province
         |Uzbekistan
-        |140100
+        |""".trimMargin()
+    val actual = addressFormatter.format(components = components)
+    assertEquals(expected, actual)
+  }
+
+  @Test
+  public fun postcode_before_the_city() {
+    // description: postcode before the city
+    val components = mapOf("house_number" to "4", "road" to "ul. Murtso Ulyzbeka",
+        "city" to "Samarkand", "postcode" to "140101", "country" to "Uzbekistan",
+        "country_code" to "uz")
+    val expected = """
+        |ul. Murtso Ulyzbeka 4
+        |140101 Samarkand
+        |Uzbekistan
         |""".trimMargin()
     val actual = addressFormatter.format(components = components)
     assertEquals(expected, actual)

@@ -35,6 +35,23 @@ public class NI {
         |Antiguo Palacio de Gobierno
         |Plaza de la República
         |Centro Histórico Cultural
+        |11001
+        |Managua
+        |Nicaragua
+        |""".trimMargin()
+    val actual = addressFormatter.format(components = components)
+    assertEquals(expected, actual)
+  }
+
+  @Test
+  public fun postcode_above_the_city() {
+    // description: postcode above the city
+    val components = mapOf("house_number" to "C-IV-45", "road" to "Residencial Bello Horizonte",
+        "city" to "Managua", "postcode" to "11147", "state" to "Managua", "country" to "Nicaragua",
+        "country_code" to "ni")
+    val expected = """
+        |Residencial Bello Horizonte C-IV-45
+        |11147
         |Managua
         |Nicaragua
         |""".trimMargin()

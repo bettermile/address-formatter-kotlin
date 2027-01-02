@@ -35,7 +35,23 @@ public class BG {
         |Krastyo Sarafov National Academy for Theatre and Film Arts
         |Georgi Sava Rakovski St.
         |Centre
-        |Sofia 1000
+        |1000 Sofia
+        |Bulgaria
+        |""".trimMargin()
+    val actual = addressFormatter.format(components = components)
+    assertEquals(expected, actual)
+  }
+
+  @Test
+  public fun postcode_before_the_city() {
+    // description: postcode before the city
+    val components = mapOf("house_number" to "2", "road" to "ul. Aleksandŭr Ekzarkh",
+        "city" to "Plovdiv", "postcode" to "4000", "country" to "Bulgaria", "country_code" to "BG",
+        "attention" to "Detelina Ivanova Khristova")
+    val expected = """
+        |Detelina Ivanova Khristova
+        |ul. Aleksandŭr Ekzarkh 2
+        |4000 Plovdiv
         |Bulgaria
         |""".trimMargin()
     val actual = addressFormatter.format(components = components)

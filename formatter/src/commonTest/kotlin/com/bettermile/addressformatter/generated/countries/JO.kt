@@ -32,7 +32,7 @@ public class JO {
     val expected = """
         |Jordan National Gallery of Fine Arts, Building 1
         |Husni Fareez Street
-        |11190 Amman
+        |Amman 11190
         |Jordan
         |""".trimMargin()
     val actual = addressFormatter.format(components = components)
@@ -48,7 +48,7 @@ public class JO {
     val expected = """
         |هَبوب - Haboob
         |Abu Al Wafa Al Dajani Street
-        |11183 Amman
+        |Amman 11183
         |Jordan
         |""".trimMargin()
     val actual = addressFormatter.format(components = components)
@@ -64,7 +64,7 @@ public class JO {
     val expected = """
         |هَبوب
         |Abu Al Wafa Al Dajani Street
-        |11183 عمان
+        |عمان 11183
         |الأردن
         |""".trimMargin()
     val actual = addressFormatter.format(components = components)
@@ -80,7 +80,7 @@ public class JO {
     val expected = """
         |Khalifeh Mall
         |جبل عرفات
-        |11183 Amman
+        |Amman 11183
         |Jordan
         |""".trimMargin()
     val actual = addressFormatter.format(components = components)
@@ -96,8 +96,24 @@ public class JO {
     val expected = """
         |خليفة مول
         |جبل عرفات
-        |11183 عمان
+        |عمان 11183
         |الأردن
+        |""".trimMargin()
+    val actual = addressFormatter.format(components = components)
+    assertEquals(expected, actual)
+  }
+
+  @Test
+  public fun postcode_after_the_city() {
+    // description: postcode after the city
+    val components = mapOf("road" to "Al Mohazab Al Halabi", "city" to "Amman",
+        "postcode" to "11937", "country" to "Jordan", "country_code" to "jo",
+        "attention" to "Mr. Mohamed Moustafa Al-Auramla")
+    val expected = """
+        |Mr. Mohamed Moustafa Al-Auramla
+        |Al Mohazab Al Halabi
+        |Amman 11937
+        |Jordan
         |""".trimMargin()
     val actual = addressFormatter.format(components = components)
     assertEquals(expected, actual)

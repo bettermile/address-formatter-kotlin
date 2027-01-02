@@ -103,4 +103,36 @@ public class PH {
     val actual = addressFormatter.format(components = components)
     assertEquals(expected, actual)
   }
+
+  @Test
+  public fun province_not_region_after_the_postcode() {
+    // description: province, not region, after the postcode
+    val components = mapOf("house_number" to "96", "road" to "Hermogenes St.",
+        "suburb" to "Del Pilar", "city" to "San Fernando", "postcode" to "2000",
+        "state" to "Pampanga", "region" to "Central Luzon", "country" to "Philippines",
+        "country_code" to "PH", "attention" to "Mr. Samuel H. Magtanggol")
+    val expected = """
+        |Mr. Samuel H. Magtanggol
+        |96 Hermogenes St., Del Pilar, San Fernando
+        |2000 Pampanga
+        |Philippines
+        |""".trimMargin()
+    val actual = addressFormatter.format(components = components)
+    assertEquals(expected, actual)
+  }
+
+  @Test
+  public fun Metro_Manila_has_no_province() {
+    // description: Metro Manila has no province
+    val components = mapOf("road" to "Padre Burgos Avenue", "suburb" to "Ermita",
+        "city" to "Manila", "postcode" to "1000", "region" to "Metro Manila",
+        "country" to "Philippines", "country_code" to "PH")
+    val expected = """
+        |Padre Burgos Avenue, Ermita, Manila
+        |1000 Metro Manila
+        |Philippines
+        |""".trimMargin()
+    val actual = addressFormatter.format(components = components)
+    assertEquals(expected, actual)
+  }
 }
